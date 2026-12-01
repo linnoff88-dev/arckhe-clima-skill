@@ -1,4 +1,4 @@
-[![arckhe-clima-skill — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-clima-skill/)
+[![arckhe-clima-skill — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-clima-skill/guia/index.html)
 
 # 🌦️ Clima
 
