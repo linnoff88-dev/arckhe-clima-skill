@@ -72,7 +72,7 @@ class CliError(RuntimeError):
 def fetch_json(base_url: str, params: dict[str, Any]) -> tuple[dict[str, Any], str]:
     clean = {key: value for key, value in params.items() if value is not None}
     url = f"{base_url}?{urlencode(clean)}"
-    request = Request(url, headers={"User-Agent": "clima-skill/1.0"})
+    request = Request(url, headers={"User-Agent": "arckhe-clima-skill/1.0"})
     try:
         with urlopen(request, timeout=30) as response:
             payload = json.load(response)
