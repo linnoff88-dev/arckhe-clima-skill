@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clima ê¢â¬â skill de meteorologia para o Claude, sem chave de API</title>
-<meta name="description" content="Skill que consulta clima, previsêÂ£o, qualidade do ar, condiêÂ§êÂµes marêÂ­timas, vazêÂ£o de rios e histêÂ³rico meteorolêÂ³gico pela API Open-Meteo, sem chave de API.">
+<title>Clima — skill de meteorologia para o Claude, sem chave de API</title>
+<meta name="description" content="Skill que consulta clima, previsão, qualidade do ar, condições marítimas, vazão de rios e histórico meteorológico pela API Open-Meteo, sem chave de API.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
-    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -37,8 +36,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .ARCKHÉ:hover{filter:brightness(1.15)}
+  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .inema:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -46,7 +45,7 @@
   nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -76,7 +75,7 @@
   pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
   pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
   .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -93,21 +92,21 @@
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="#top"><span class="emoji">ê°Å¸ÅÂ¦ê¯Â¸Â</span> Clima</a>
+  <a class="brand" href="#top"><span class="emoji">🌦️</span> Clima</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a class="inema" href="https://linnoff88-dev.github.io/arckhe-clima-skill" target="_blank" rel="noopener">ARCKHÉ AI.CLUB</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-clima-skill" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
-    <a class="sec" href="#oque">O que êÂ©</a>
+    <a class="sec" href="#oque">O que é</a>
     <a class="sec" href="#fluxo">Como funciona</a>
     <a class="sec" href="#guia">Guia de uso</a>
     <a class="sec" href="#exemplos">Exemplos</a>
     <a class="sec" href="#roadmap">Roadmap</a>
-    <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">ê°Å¸Åâ¢</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-clima-skill" target="_blank" rel="noopener">GitHub</a>
+    <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
+    <a class="btn" href="https://github.com/inematds/clima-skill" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -115,12 +114,12 @@
   <div class="glow"></div>
   <div class="wrap">
     <div>
-      <span class="chip">Skill êÂ· Claude êÂ· Open-Meteo</span>
-      <h1>O tempo, interpretado ê¢â¬â <span class="amb">sem chave de API</span>.</h1>
-      <p class="lead">Uma skill que consulta previsêÂ£o, qualidade do ar, mar, rios e histêÂ³rico no Open-Meteo ê¢â¬â e responde o que isso significa para a sua atividade.</p>
+      <span class="chip">Skill · Claude · Open-Meteo</span>
+      <h1>O tempo, interpretado — <span class="amb">sem chave de API</span>.</h1>
+      <p class="lead">Uma skill que consulta previsão, qualidade do ar, mar, rios e histórico no Open-Meteo — e responde o que isso significa para a sua atividade.</p>
       <div class="cta">
-        <a class="btn" href="#guia">ComeêÂ§ar o guia</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-clima-skill" target="_blank" rel="noopener">Ver no GitHub</a>
+        <a class="btn" href="#guia">Começar o guia</a>
+        <a class="btn ghost" href="https://github.com/inematds/clima-skill" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
     <figure><img src="assets/hero.png" alt="Capa do projeto Clima"></figure>
@@ -128,97 +127,97 @@
 </header>
 
 <section id="oque"><div class="wrap">
-  <span class="chip">O que êÂ©</span>
-  <h2>Dados meteorolêÂ³gicos com leitura prêÂ¡tica</h2>
-  <p class="sub">A skill junta um script Python de consulta (<code>scripts/clima.py</code>) a um guia de interpretaêÂ§êÂ£o. O Claude busca o dado certo, lêÂª sêÂ³ os campos relevantes êÂ  pergunta e responde com conclusêÂ£o, janela de tempo, nêÂºmeros essenciais e recomendaêÂ§êÂ£o.</p>
+  <span class="chip">O que é</span>
+  <h2>Dados meteorológicos com leitura prática</h2>
+  <p class="sub">A skill junta um script Python de consulta (<code>scripts/clima.py</code>) a um guia de interpretação. O Claude busca o dado certo, lê só os campos relevantes à pergunta e responde com conclusão, janela de tempo, números essenciais e recomendação.</p>
   <div class="grid g3">
-    <div class="card"><h3>ê°Å¸ââ Sem cadastro</h3><p>Todos os endpoints do Open-Meteo usados sêÂ£o abertos: nenhuma chave, nenhum <code>.env</code>, nenhum limite de conta para consultar.</p></div>
-    <div class="card"><h3>ê°Å¸ÅÂ Seis consultas</h3><p><code>geocode</code>, <code>forecast</code>, <code>air</code>, <code>marine</code>, <code>flood</code> e <code>history</code> ê¢â¬â do clima atual êÂ  reanêÂ¡lise entre duas datas.</p></div>
-    <div class="card"><h3>ê°Å¸Â§Â­ InterpretaêÂ§êÂ£o honesta</h3><p>CêÂ³digos WMO, faixas de AQI e nêÂ­veis UV documentados; <code>risk_flags</code> êÂ© triagem por limiar, nunca alerta oficial. Sem falsa precisêÂ£o.</p></div>
+    <div class="card"><h3>🔓 Sem cadastro</h3><p>Todos os endpoints do Open-Meteo usados são abertos: nenhuma chave, nenhum <code>.env</code>, nenhum limite de conta para consultar.</p></div>
+    <div class="card"><h3>🌍 Seis consultas</h3><p><code>geocode</code>, <code>forecast</code>, <code>air</code>, <code>marine</code>, <code>flood</code> e <code>history</code> — do clima atual à reanálise entre duas datas.</p></div>
+    <div class="card"><h3>🧭 Interpretação honesta</h3><p>Códigos WMO, faixas de AQI e níveis UV documentados; <code>risk_flags</code> é triagem por limiar, nunca alerta oficial. Sem falsa precisão.</p></div>
   </div>
 </div></section>
 
 <section id="fluxo"><div class="wrap">
   <span class="chip">Como funciona</span>
-  <h2>Da pergunta êÂ  recomendaêÂ§êÂ£o</h2>
-  <p class="sub">O fluxo da skill êÂ© fixo: resolver o lugar, escolher a consulta certa, ler sêÂ³ o que importa e responder comeêÂ§ando pela conclusêÂ£o.</p>
+  <h2>Da pergunta à recomendação</h2>
+  <p class="sub">O fluxo da skill é fixo: resolver o lugar, escolher a consulta certa, ler só o que importa e responder começando pela conclusão.</p>
   <div class="flow">
-    <span>Local + perêÂ­odo + atividade</span><span class="arr">ê¢â â</span>
-    <span>geocode</span><span class="arr">ê¢â â</span>
-    <span>consulta (forecast / air / marine / flood / history)</span><span class="arr">ê¢â â</span>
-    <span>interpretaêÂ§êÂ£o</span><span class="arr">ê¢â â</span>
-    <span>resposta + risco + recomendaêÂ§êÂ£o</span>
+    <span>Local + período + atividade</span><span class="arr">→</span>
+    <span>geocode</span><span class="arr">→</span>
+    <span>consulta (forecast / air / marine / flood / history)</span><span class="arr">→</span>
+    <span>interpretação</span><span class="arr">→</span>
+    <span>resposta + risco + recomendação</span>
   </div>
   <div class="grid g3" style="margin-top:26px">
-    <div class="card"><h3>1. Resolver o lugar</h3><p>Nome de cidade vira latitude/longitude. Se houver ambiguidade, a skill apresenta as opêÂ§êÂµes ou pede estado/paêÂ­s ê¢â¬â ou aceita coordenadas direto.</p></div>
-    <div class="card"><h3>2. Escolher a consulta</h3><p>Cada subcomando cobre um domêÂ­nio. A skill nêÂ£o puxa tudo: sêÂ³ a consulta que responde êÂ  pergunta feita.</p></div>
-    <div class="card"><h3>3. Traduzir em decisêÂ£o</h3><p>Roupa, exercêÂ­cio, viagem, praia ou saêÂºde ê¢â¬â a recomendaêÂ§êÂ£o combina temperatura, sensaêÂ§êÂ£o, vento, chuva, UV e AQI.</p></div>
+    <div class="card"><h3>1. Resolver o lugar</h3><p>Nome de cidade vira latitude/longitude. Se houver ambiguidade, a skill apresenta as opções ou pede estado/país — ou aceita coordenadas direto.</p></div>
+    <div class="card"><h3>2. Escolher a consulta</h3><p>Cada subcomando cobre um domínio. A skill não puxa tudo: só a consulta que responde à pergunta feita.</p></div>
+    <div class="card"><h3>3. Traduzir em decisão</h3><p>Roupa, exercício, viagem, praia ou saúde — a recomendação combina temperatura, sensação, vento, chuva, UV e AQI.</p></div>
   </div>
 </div></section>
 
 <section id="pre"><div class="wrap">
-  <span class="chip">PrêÂ©-requisitos</span>
-  <h2>O mêÂ­nimo para rodar</h2>
-  <p class="sub">NêÂ£o hêÂ¡ serviêÂ§o para subir nem credencial para configurar. SêÂ³ Python 3 e conexêÂ£o de rede.</p>
+  <span class="chip">Pré-requisitos</span>
+  <h2>O mínimo para rodar</h2>
+  <p class="sub">Não há serviço para subir nem credencial para configurar. Só Python 3 e conexão de rede.</p>
   <div class="grid g3">
-    <div class="card"><h3>Python 3</h3><p>O script usa apenas a biblioteca padrêÂ£o ê¢â¬â nada de <code>pip install</code>.</p><pre><span class="c"># conferir a versêÂ£o</span>
+    <div class="card"><h3>Python 3</h3><p>O script usa apenas a biblioteca padrão — nada de <code>pip install</code>.</p><pre><span class="c"># conferir a versão</span>
 <span class="k">python3 --version</span></pre></div>
-    <div class="card"><h3>A skill instalada</h3><p>Clone o repositêÂ³rio dentro da pasta de skills do Claude.</p><pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-clima-skill</span> \
+    <div class="card"><h3>A skill instalada</h3><p>Clone o repositório dentro da pasta de skills do Claude.</p><pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/clima-skill</span> \
   <span class="s">~/.claude/skills/clima</span></pre></div>
-    <div class="card"><h3>Acesso ao Open-Meteo</h3><p>Rede liberada para <code>open-meteo.com</code>. Sem chave, sem conta.</p><pre><span class="c"># teste rêÂ¡pido</span>
+    <div class="card"><h3>Acesso ao Open-Meteo</h3><p>Rede liberada para <code>open-meteo.com</code>. Sem chave, sem conta.</p><pre><span class="c"># teste rápido</span>
 <span class="k">python3 scripts/clima.py --help</span></pre></div>
   </div>
 </div></section>
 
 <section id="guia"><div class="wrap">
-  <span class="chip">Guia de uso êÂ· passo a passo</span>
-  <h2>Da instalaêÂ§êÂ£o êÂ  primeira previsêÂ£o</h2>
-  <p class="sub">Todos os comandos abaixo rodam a partir da pasta da skill. Use <code>--latitude</code> e <code>--longitude</code> no lugar de <code>--location</code> quando jêÂ¡ tiver coordenadas.</p>
+  <span class="chip">Guia de uso · passo a passo</span>
+  <h2>Da instalação à primeira previsão</h2>
+  <p class="sub">Todos os comandos abaixo rodam a partir da pasta da skill. Use <code>--latitude</code> e <code>--longitude</code> no lugar de <code>--location</code> quando já tiver coordenadas.</p>
 
   <div class="step"><div class="b">1</div><div>
     <h3>Instalar a skill</h3>
-    <p>Clone o repositêÂ³rio na pasta de skills do Claude. Na prêÂ³xima sessêÂ£o o Claude passa a acionar a skill sozinho quando vocêÂª perguntar sobre tempo.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-clima-skill</span> <span class="s">~/.claude/skills/clima</span>
+    <p>Clone o repositório na pasta de skills do Claude. Na próxima sessão o Claude passa a acionar a skill sozinho quando você perguntar sobre tempo.</p>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/clima-skill</span> <span class="s">~/.claude/skills/clima</span>
 <span class="k">cd</span> <span class="s">~/.claude/skills/clima</span>  <span class="c"># os comandos seguintes rodam daqui</span></pre>
   </div></div>
 
   <div class="step"><div class="b">2</div><div>
     <h3>Resolver o local</h3>
-    <p>Antes de qualquer previsêÂ£o, confirme para onde o nome aponta. Use <code>--country-code</code> para restringir o paêÂ­s quando o nome for ambêÂ­guo.</p>
-<pre><span class="k">python3 scripts/clima.py geocode --location "SêÂ£o Paulo, SP"</span>
+    <p>Antes de qualquer previsão, confirme para onde o nome aponta. Use <code>--country-code</code> para restringir o país quando o nome for ambíguo.</p>
+<pre><span class="k">python3 scripts/clima.py geocode --location "São Paulo, SP"</span>
 <span class="k">python3 scripts/clima.py geocode --location "Santa Cruz" --country-code BR</span>  <span class="c"># desambigua</span></pre>
   </div></div>
 
   <div class="step"><div class="b">3</div><div>
-    <h3>Consultar clima atual e previsêÂ£o</h3>
-    <p><code>forecast</code> cobre condiêÂ§êÂµes atuais e atêÂ© 16 dias. Acrescente <code>--hourly</code> quando a pergunta for sobre horêÂ¡rios ê¢â¬â "chove na hora do jogo?".</p>
-<pre><span class="k">python3 scripts/clima.py forecast --location "SêÂ£o Paulo, SP" --days 7</span>
+    <h3>Consultar clima atual e previsão</h3>
+    <p><code>forecast</code> cobre condições atuais e até 16 dias. Acrescente <code>--hourly</code> quando a pergunta for sobre horários — "chove na hora do jogo?".</p>
+<pre><span class="k">python3 scripts/clima.py forecast --location "São Paulo, SP" --days 7</span>
 <span class="k">python3 scripts/clima.py forecast --location "Curitiba, PR" --days 3 --hourly</span>  <span class="c"># janela por hora</span></pre>
   </div></div>
 
   <div class="step"><div class="b">4</div><div>
-    <h3>Qualidade do ar, UV e pêÂ³len</h3>
-    <p><code>air</code> traz AQI, êÂ­ndice UV e pêÂ³len para atêÂ© 7 dias ê¢â¬â a consulta certa para exercêÂ­cio ao ar livre, alergia e grupos sensêÂ­veis.</p>
-<pre><span class="k">python3 scripts/clima.py air --location "BrasêÂ­lia, DF" --days 5 --hourly</span></pre>
+    <h3>Qualidade do ar, UV e pólen</h3>
+    <p><code>air</code> traz AQI, índice UV e pólen para até 7 dias — a consulta certa para exercício ao ar livre, alergia e grupos sensíveis.</p>
+<pre><span class="k">python3 scripts/clima.py air --location "Brasília, DF" --days 5 --hourly</span></pre>
   </div></div>
 
   <div class="step"><div class="b">5</div><div>
     <h3>Mar e rios</h3>
-    <p><code>marine</code> dêÂ¡ ondas, marêÂ© modelada, temperatura e correntes; <code>flood</code> dêÂ¡ vazêÂ£o fluvial modelada. Ambos sêÂ£o modelos ê¢â¬â nêÂ£o substituem salvamento, carta nêÂ¡utica ou alerta oficial de enchente.</p>
+    <p><code>marine</code> dá ondas, maré modelada, temperatura e correntes; <code>flood</code> dá vazão fluvial modelada. Ambos são modelos — não substituem salvamento, carta náutica ou alerta oficial de enchente.</p>
 <pre><span class="k">python3 scripts/clima.py marine --location "Ubatuba, SP" --days 5</span>
 <span class="k">python3 scripts/clima.py flood --location "Blumenau, SC" --days 14</span></pre>
   </div></div>
 
   <div class="step"><div class="b">6</div><div>
-    <h3>HistêÂ³rico entre duas datas</h3>
-    <p><code>history</code> usa reanêÂ¡lise para comparar perêÂ­odos, checar uma data passada ou montar mêÂ©dias.</p>
+    <h3>Histórico entre duas datas</h3>
+    <p><code>history</code> usa reanálise para comparar períodos, checar uma data passada ou montar médias.</p>
 <pre><span class="k">python3 scripts/clima.py history --location "Porto Alegre, RS" \
   --start 2025-01-01 --end 2025-01-31</span></pre>
   </div></div>
 
   <div class="step"><div class="b">7</div><div>
-    <h3>Ver todas as opêÂ§êÂµes</h3>
-    <p>Cada subcomando tem o prêÂ³prio <code>--help</code> com as variêÂ¡veis e limites disponêÂ­veis.</p>
+    <h3>Ver todas as opções</h3>
+    <p>Cada subcomando tem o próprio <code>--help</code> com as variáveis e limites disponíveis.</p>
 <pre><span class="k">python3 scripts/clima.py --help</span>
 <span class="k">python3 scripts/clima.py forecast --help</span></pre>
   </div></div>
@@ -227,28 +226,28 @@
 <section id="exemplos"><div class="wrap">
   <span class="chip">Exemplos</span>
   <h2>Perguntas que a skill responde</h2>
-  <p class="sub">VocêÂª nêÂ£o precisa lembrar dos comandos: pergunte em portuguêÂªs e o Claude escolhe a consulta, lêÂª os campos relevantes e responde. Por baixo, êÂ© isto que roda.</p>
+  <p class="sub">Você não precisa lembrar dos comandos: pergunte em português e o Claude escolhe a consulta, lê os campos relevantes e responde. Por baixo, é isto que roda.</p>
   <div class="ex">
     <div class="card">
-      <h3>ê°Å¸ÂÆ "Posso correr amanhêÂ£ de manhêÂ£?"</h3>
-      <p>Combina previsêÂ£o horêÂ¡ria com UV e qualidade do ar para achar a melhor janela.</p>
+      <h3>🏃 "Posso correr amanhã de manhã?"</h3>
+      <p>Combina previsão horária com UV e qualidade do ar para achar a melhor janela.</p>
 <pre><span class="k">python3 scripts/clima.py forecast --location "Curitiba, PR" --days 2 --hourly</span>
 <span class="k">python3 scripts/clima.py air --location "Curitiba, PR" --days 2 --hourly</span></pre>
     </div>
     <div class="card">
-      <h3>ê°Å¸Ââê¯Â¸Â "DêÂ¡ praia no fim de semana em Ubatuba?"</h3>
-      <p>Junta o tempo em terra com ondas e temperatura do mar ê¢â¬â com o aviso de que modelo nêÂ£o substitui salvamento.</p>
+      <h3>🏖️ "Dá praia no fim de semana em Ubatuba?"</h3>
+      <p>Junta o tempo em terra com ondas e temperatura do mar — com o aviso de que modelo não substitui salvamento.</p>
 <pre><span class="k">python3 scripts/clima.py forecast --location "Ubatuba, SP" --days 3</span>
 <span class="k">python3 scripts/clima.py marine --location "Ubatuba, SP" --days 3</span></pre>
     </div>
     <div class="card">
-      <h3>ê°Å¸Â§Â³ "O que levar para SêÂ£o Paulo semana que vem?"</h3>
-      <p>Temperatura, sensaêÂ§êÂ£o têÂ©rmica, vento e chuva viram recomendaêÂ§êÂ£o de roupa e itens êÂºteis.</p>
-<pre><span class="k">python3 scripts/clima.py forecast --location "SêÂ£o Paulo, SP" --days 7</span></pre>
+      <h3>🧳 "O que levar para São Paulo semana que vem?"</h3>
+      <p>Temperatura, sensação térmica, vento e chuva viram recomendação de roupa e itens úteis.</p>
+<pre><span class="k">python3 scripts/clima.py forecast --location "São Paulo, SP" --days 7</span></pre>
     </div>
     <div class="card">
-      <h3>ê°Å¸âÅ  "Janeiro passado foi mais chuvoso que a mêÂ©dia?"</h3>
-      <p>ReanêÂ¡lise entre duas datas, com o perêÂ­odo e a fonte declarados na resposta.</p>
+      <h3>📊 "Janeiro passado foi mais chuvoso que a média?"</h3>
+      <p>Reanálise entre duas datas, com o período e a fonte declarados na resposta.</p>
 <pre><span class="k">python3 scripts/clima.py history --location "Porto Alegre, RS" \
   --start 2025-01-01 --end 2025-01-31</span></pre>
     </div>
@@ -257,20 +256,20 @@
 
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
-  <h2>Onde estêÂ¡ e para onde vai</h2>
-  <p class="sub">A skill jêÂ¡ cobre as seis consultas e a camada de interpretaêÂ§êÂ£o. O que vem depois êÂ© profundidade, nêÂ£o escopo novo.</p>
-  <div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Consulta + interpretaêÂ§êÂ£o</strong><span>Os seis subcomandos, o guia de cêÂ³digos WMO / AQI / UV, as regras de risco e o modelo de resposta estruturada.</span></div></div>
-  <div class="phase"><div class="tag">Pronto</div><div class="d"><strong>RecomendaêÂ§êÂ£o por atividade</strong><span>Roupa, exercêÂ­cio, viagem/evento, praia/mar e saêÂºde ê¢â¬â cada uma com o conjunto de variêÂ¡veis que importa.</span></div></div>
-  <div class="phase"><div class="tag">PrêÂ³ximo</div><div class="d"><strong>ComparaêÂ§êÂ£o entre cidades</strong><span>Consulta em lote para colocar dois ou mais lugares lado a lado na mesma janela de tempo.</span></div></div>
-  <div class="phase"><div class="tag">Depois</div><div class="d"><strong>Ponte com alertas oficiais</strong><span>Apontar a autoridade meteorolêÂ³gica adequada ao paêÂ­s quando a triagem indicar risco relevante.</span></div></div>
+  <h2>Onde está e para onde vai</h2>
+  <p class="sub">A skill já cobre as seis consultas e a camada de interpretação. O que vem depois é profundidade, não escopo novo.</p>
+  <div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Consulta + interpretação</strong><span>Os seis subcomandos, o guia de códigos WMO / AQI / UV, as regras de risco e o modelo de resposta estruturada.</span></div></div>
+  <div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Recomendação por atividade</strong><span>Roupa, exercício, viagem/evento, praia/mar e saúde — cada uma com o conjunto de variáveis que importa.</span></div></div>
+  <div class="phase"><div class="tag">Próximo</div><div class="d"><strong>Comparação entre cidades</strong><span>Consulta em lote para colocar dois ou mais lugares lado a lado na mesma janela de tempo.</span></div></div>
+  <div class="phase"><div class="tag">Depois</div><div class="d"><strong>Ponte com alertas oficiais</strong><span>Apontar a autoridade meteorológica adequada ao país quando a triagem indicar risco relevante.</span></div></div>
 </div></section>
 
 <footer>
   <div class="wrap">
     <div class="pill">Python 3</div><div class="pill">Open-Meteo</div><div class="pill">Claude Skill</div><div class="pill">Sem chave de API</div>
-    <p style="margin-top:18px">Clima êÂ· dados por Open-Meteo êÂ·
-      <a href="https://github.com/linnoff88-dev/arckhe-clima-skill">linnoff88-dev/clima-skill</a> êÂ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
+    <p style="margin-top:18px">Clima · dados por Open-Meteo ·
+      <a href="https://github.com/inematds/clima-skill">linnoff88-dev/clima-skill</a> ·
+      <a href="https://linnoff88-dev.github.io/arckhe-clima-skill">ARCKHÉ AI.CLUB</a></p>
   </div>
 </footer>
 
@@ -278,10 +277,10 @@
   (function(){
     var KEY='clima-skill-theme';
     var b=document.body, t=document.getElementById('themeToggle');
-    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='ê¢Ëâ¬ê¯Â¸Â'; }
+    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
     t.addEventListener('click',function(){
       var light=b.classList.toggle('light');
-      t.textContent=light?'ê¢Ëâ¬ê¯Â¸Â':'ê°Å¸Åâ¢';
+      t.textContent=light?'☀️':'🌙';
       localStorage.setItem(KEY, light?'light':'dark');
     });
   })();
